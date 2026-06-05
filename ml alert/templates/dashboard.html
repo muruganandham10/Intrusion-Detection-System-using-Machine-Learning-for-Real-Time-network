@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+    <h2 class="h2 text-white fw-bold">System Command Center</h2>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100 shadow border-info">
+            <div class="card-header bg-transparent border-info text-info fs-4 fw-bold">
+                🛠️ Core System Status
+            </div>
+            <div class="card-body fs-5">
+                <p class="mb-3 d-flex justify-content-between align-items-center">
+                    <span class="text-light">Machine Learning Engine:</span> 
+                    <span class="badge bg-success fs-6">ONLINE</span>
+                </p>
+                <p class="mb-3 d-flex justify-content-between align-items-center">
+                    <span class="text-light">Live Scapy Sniffer:</span> 
+                    <span class="badge bg-success fs-6">ACTIVE</span>
+                </p>
+                <p class="mb-3 d-flex justify-content-between align-items-center">
+                    <span class="text-light">SQLite Database:</span> 
+                    <span class="badge bg-success fs-6">CONNECTED</span>
+                </p>
+                <hr class="border-secondary">
+                <p class="mb-0 d-flex justify-content-between align-items-center">
+                    <span class="text-light">Model Algorithm:</span> 
+                    <span class="text-info fw-bold">Random Forest</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 shadow border-warning">
+            <div class="card-header bg-transparent border-warning text-warning fs-4 fw-bold">
+                ⚡ Quick Launch
+            </div>
+            <div class="card-body d-flex flex-column justify-content-center gap-3">
+                <a href="/realtime" class="btn btn-outline-warning btn-lg fw-bold shadow-sm">
+                    📡 View Live Network Traffic
+                </a>
+                <a href="/analytics" class="btn btn-outline-info btn-lg fw-bold shadow-sm">
+                    📊 Open Real-Time Analytics Dashboard
+                </a>
+                </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow border-secondary mt-2">
+    <div class="card-header bg-transparent border-secondary text-white fs-5 fw-bold">
+        🎓 Project Architecture
+    </div>
+    <div class="card-body">
+        <p class="text-light fs-5 mb-4">
+            This <strong>Intrusion Detection System (IDS)</strong> utilizes a Machine Learning pipeline to monitor, classify, and log network traffic in real-time to protect against cyber threats.
+        </p>
+        <div class="row text-info fs-5">
+            <div class="col-md-4">
+                <strong>📦 Dataset:</strong><br>
+                <span class="text-light fs-6">NSL-KDD (10 Core Features)</span>
+            </div>
+            <div class="col-md-4">
+                <strong>🎯 Target Classes:</strong><br>
+                <span class="text-light fs-6">Normal, DoS, Probe, Unauthorized Access</span>
+            </div>
+            <div class="col-md-4">
+                <strong>🔍 Live Capture:</strong><br>
+                <span class="text-light fs-6">Scapy Thread with Noise Filtering</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

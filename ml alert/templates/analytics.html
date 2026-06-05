@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">IDS Security Analytics</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card p-3 shadow text-center border-primary">
+            <h5 class="text-primary">Total Monitored Events</h5>
+            <h2 class="fw-bold">{{ total_logs }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 shadow text-center border-success">
+            <h5 class="text-success">Safe Traffic Connections</h5>
+            <h2 class="fw-bold">{{ safe_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 shadow text-center border-danger">
+            <h5 class="text-danger">Critical Alerts Triggered</h5>
+            <h2 class="fw-bold">{{ alert_count }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-5">
+        <div class="card shadow h-100">
+            <div class="card-header text-center">Traffic Distribution</div>
+            <div class="card-body d-flex justify-content-center align-items-center">
+                <canvas id="trafficPieChart" style="max-height: 250px;"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card shadow h-100">
+            <div class="card-header text-center">Top Detected Attack Types</div>
+            <div class="card-body">
+                <canvas id="attackBarChart" style="max-height: 250px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow mb-5">
+    <div class="card-header bg-danger text-white">Top 5 Malicious Source IPs</div>
+    <div class="card-body p-0">
+        <table class="table table-dark table-hover mb-0 text-center">
+            <thead style="background-color: #2c0b0e;">
+                <tr>
+                    <th>Attacker IP Address</th>
+                    <th>Total Alert Triggers</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ip in top_ips %}
+                <tr>
+                    <td class="text-warning fw-bold">{{ ip[0] }}</td>
+                    <td class="text-danger fw-bold">{{ ip[1] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2" class="text-muted py-4">No malicious activity detected yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // 1. Traffic Distribution Pie Chart
+    const pieCtx = document.getElementById('trafficPieChart').getContext('2d');
+    new Chart(pieCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Safe Traffic', 'Malicious Attacks'],
+            datasets: [{
+                data: [{{ safe_count }}, {{ alert_count }}],
+                backgroundColor: ['#198754', '#dc3545'],
+                borderColor: '#1e293b',
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#ffffff' } }
+            }
+        }
+    });
+
+    // 2. Top Attack Types Bar Chart
+    const barCtx = document.getElementById('attackBarChart').getContext('2d');
+    
+    // Parse Jinja variables into JavaScript arrays
+    const attackLabels = [{% for attack in top_attacks %}"{{ attack[0] }}",{% endfor %}];
+    const attackData = [{% for attack in top_attacks %}{{ attack[1] }},{% endfor %}];
+
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: attackLabels.length > 0 ? attackLabels : ['No Data'],
+            datasets: [{
+                label: 'Number of Occurrences',
+                data: attackData.length > 0 ? attackData : [0],
+                backgroundColor: '#38bdf8',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, ticks: { color: '#cbd5e1' }, grid: { color: '#475569' } },
+                x: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+{% endblock %}

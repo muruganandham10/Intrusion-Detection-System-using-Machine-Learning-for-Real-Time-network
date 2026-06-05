@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">NSL-KDD Training Dataset</h2>
+<div class="alert alert-info">Showing a sample of the processed data used to train the Random Forest model.</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
+            <table class="table table-dark table-striped table-hover mb-0">
+                <thead style="position: sticky; top: 0; background-color: #0f172a; z-index: 1;">
+                    <tr>
+                        <th>Duration</th><th>Protocol</th><th>Service</th><th>Flag</th>
+                        <th>Src Bytes</th><th>Dst Bytes</th><th>Count</th><th>Srv Count</th>
+                        <th>Serror Rate</th><th>Same Srv Rate</th><th>Label (Class)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td>{{ row.duration }}</td>
+                        <td>{{ row.protocol_type }}</td>
+                        <td>{{ row.service }}</td>
+                        <td>{{ row.flag }}</td>
+                        <td>{{ row.src_bytes }}</td>
+                        <td>{{ row.dst_bytes }}</td>
+                        <td>{{ row.count }}</td>
+                        <td>{{ row.srv_count }}</td>
+                        <td>{{ row.serror_rate }}</td>
+                        <td>{{ row.same_srv_rate }}</td>
+                        <td>
+                            {% if row.label == 'Normal' %}
+                            <span class="badge bg-success">{{ row.label }}</span>
+                            {% else %}
+                            <span class="badge bg-danger">{{ row.label }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

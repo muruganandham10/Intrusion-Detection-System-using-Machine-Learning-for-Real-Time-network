@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Manual Attack Testing</h2>
+
+{% if result %}
+    {% if result.status == 'ALERT' %}
+    <div class="alert alert-danger shadow-lg" role="alert" style="border-left: 5px solid #dc3545;">
+        <h4 class="alert-heading">⚠ Intrusion Detected!</h4>
+        <p class="mb-1"><strong>Attack Type:</strong> {{ result.prediction }}</p>
+        <p class="mb-1"><strong>Source IP:</strong> {{ result.src_ip }}</p>
+        <p class="mb-1"><strong>Destination IP:</strong> {{ result.dst_ip }}</p>
+        <p class="mb-0 text-muted"><small>Time: {{ result.time }}</small></p>
+        <audio autoplay><source src="{{ url_for('static', filename='alarm.mp3') }}" type="audio/mpeg"></audio>
+    </div>
+    {% else %}
+    <div class="alert alert-success shadow" role="alert" style="border-left: 5px solid #198754;">
+        <h4 class="alert-heading">✅ Traffic Normal</h4>
+        <p class="mb-0"><strong>Prediction:</strong> {{ result.prediction }} | <strong>Status:</strong> SAFE</p>
+    </div>
+    {% endif %}
+{% endif %}
+
+<div class="card">
+    <div class="card-header">Enter Packet Features</div>
+    <div class="card-body">
+        <form method="POST" action="/manual">
+            <div class="row g-3">
+                <div class="col-md-6"><label>Source IP</label><input type="text" name="src_ip" class="form-control" placeholder="192.168.1.20"></div>
+                <div class="col-md-6"><label>Destination IP</label><input type="text" name="dst_ip" class="form-control" placeholder="192.168.1.10"></div>
+                <div class="col-md-4"><label>Duration</label><input type="number" name="duration" class="form-control" value="0" required></div>
+                <div class="col-md-4"><label>Protocol Type</label>
+                    <select name="protocol_type" class="form-control form-select">
+                        <option value="tcp">TCP</option><option value="udp">UDP</option><option value="icmp">ICMP</option>
+                    </select>
+                </div>
+                <div class="col-md-4"><label>Service</label><input type="text" name="service" class="form-control" value="http" required></div>
+                <div class="col-md-4"><label>Flag</label><input type="text" name="flag" class="form-control" value="SF" required></div>
+                <div class="col-md-4"><label>Source Bytes</label><input type="number" name="src_bytes" class="form-control" value="215" required></div>
+                <div class="col-md-4"><label>Dest Bytes</label><input type="number" name="dst_bytes" class="form-control" value="45076" required></div>
+                <div class="col-md-3"><label>Count</label><input type="number" name="count" class="form-control" value="1" required></div>
+                <div class="col-md-3"><label>Srv Count</label><input type="number" name="srv_count" class="form-control" value="1" required></div>
+                <div class="col-md-3"><label>Serror Rate</label><input type="number" step="0.01" name="serror_rate" class="form-control" value="0.0" required></div>
+                <div class="col-md-3"><label>Same Srv Rate</label><input type="number" step="0.01" name="same_srv_rate" class="form-control" value="1.0" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-4 w-100">Run Prediction</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

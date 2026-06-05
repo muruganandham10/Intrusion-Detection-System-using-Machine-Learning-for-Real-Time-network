@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntrusionML Alert</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            background-color: #0f172a; 
+            color: #ffffff; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .sidebar { 
+            background-color: #1e293b; 
+            min-height: 100vh; 
+            padding-top: 20px; 
+            border-right: 2px solid #334155; 
+        }
+        .sidebar a { 
+            color: #f8fafc; 
+            text-decoration: none; 
+            padding: 15px 20px; 
+            display: block; 
+            font-weight: 600; 
+            font-size: 1.1rem; 
+            transition: 0.3s; 
+        }
+        .sidebar a:hover { background-color: #334155; color: #38bdf8; border-left: 4px solid #38bdf8; }
+        
+        .card { background-color: #1e293b; border: 1px solid #475569; }
+        .card-header { border-bottom: 1px solid #475569; font-weight: bold; color: #38bdf8; font-size: 1.25rem;}
+        
+        /* Form Fonts Fix */
+        label { color: #38bdf8; font-weight: 600; margin-bottom: 8px; }
+        .form-control, .form-select { 
+            background-color: #0f172a !important; 
+            border: 2px solid #475569 !important; 
+            color: #ffffff !important; 
+            font-weight: 600;
+        }
+        .form-control:focus, .form-select:focus { 
+            border-color: #38bdf8 !important; 
+            box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.25) !important; 
+        }
+        .form-control::placeholder { color: #94a3b8 !important; }
+        
+        /* Tables */
+        .table { color: #ffffff; font-weight: 500; }
+        .table-dark { --bs-table-bg: #1e293b; --bs-table-striped-bg: #273549; --bs-table-border-color: #475569; }
+        .table-dark th { background-color: #0f172a; color: #38bdf8; font-weight: 700; font-size: 1.05rem;}
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <h4 class="text-center text-light mb-4 fw-bold">Intrusion<span style="color: #38bdf8;">ML</span></h4>
+                <a href="/">1. System Dashboard</a>
+                <a href="/analytics">2. IDS Analytics Dashboard</a>
+                <a href="/dataset">3. View Training Dataset</a>
+                <a href="/attack_data">4. View Attack Dataset</a>
+                <a href="/realtime">5. Real-Time Detection</a>
+                <a href="/logs">6. View Intrusion Logs</a>
+                <a href="/manual">7. Manual Attack Testing</a>
+            </nav>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 pt-4">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

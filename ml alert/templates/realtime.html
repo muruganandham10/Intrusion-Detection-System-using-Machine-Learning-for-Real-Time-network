@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<script>
+    setTimeout(function() {
+        window.location.reload(1);
+    }, 2000);
+</script>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom border-secondary">
+    <h2 class="h2">Real-Time Traffic Analysis</h2>
+    <div class="spinner-grow text-success" role="status">
+        <span class="visually-hidden">Sniffing...</span>
+    </div>
+</div>
+
+<div class="card p-0 border-success shadow">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover mb-0">
+                <thead style="background-color: #0f172a;">
+                    <tr>
+                        <th>Time</th>
+                        <th>Source</th>
+                        <th>Destination</th>
+                        <th>Protocol</th>
+                        <th>Prediction</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in packets %}
+                    <tr>
+                        <td>{{ p.time }}</td>
+                        <td>{{ p.src }}:<span class="text-muted">{{ p.sport }}</span></td>
+                        <td>{{ p.dst }}:<span class="text-muted">{{ p.dport }}</span></td>
+                        <td>{{ p.proto }}</td>
+                        <td class="{% if p.status == 'ALERT' %}text-danger fw-bold{% else %}text-success{% endif %}">
+                            {{ p.prediction }}
+                        </td>
+                        <td>
+                            {% if p.status == 'ALERT' %}
+                            <span class="badge bg-danger">ALERT</span>
+                            {% else %}
+                            <span class="badge bg-success">SAFE</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            Listening to network interface...<br><small>(Traffic will appear here automatically)</small>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
